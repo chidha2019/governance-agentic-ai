@@ -1,0 +1,51 @@
+server:
+  port: ${SERVER_PORT:9994}
+
+spring:
+  application:
+    name: governance-agentic-ai
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://datacontrolworkbench.c9z9oimycomq.us-east-2.rds.amazonaws.com:6400/governance_agents}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:d58NVw1benNxRiMI}
+  flyway:
+    enabled: true
+  ai:
+    model:
+        chat: openai
+        embedding: none
+        image: none
+        moderation: none
+        audio:
+          speech: none
+          transcription: none
+    openai:
+      chat:
+        base-url: https://dbc-225db046-2c37.cloud.databricks.com
+        api-key: ${DATABRICKS_TOKEN:b96358b5618f3863e50a1160ac894f1077cc7f0d55ba67df5692984d1a8e2b85}
+        completions-path: ${AI_CHAT_COMPLETIONS_PATH:/v1/chat/completions}
+        options:
+          model: ${AI_CHAT_MODEL:mas-7caf9135-endpoint}
+          temperature: 0.1
+          max-tokens: 4096
+
+app:
+  integrations:
+    mock: ${INTEGRATIONS_MOCK:false}
+  storage:
+    root: ${UPLOAD_ROOT:./data/uploads}
+
+collibra:
+  base-url: ${COLLIBRA_BASE_URL:https://your-collibra.example.com}
+  token: ${COLLIBRA_TOKEN:replace-me}
+
+databricks:
+  host: ${DATABRICKS_HOST:https://https://dbc-225db046-2c37.cloud.databricks.com}
+  token: ${DATABRICKS_TOKEN:b96358b5618f3863e50a1160ac894f1077cc7f0d55ba67df5692984d1a8e2b85}
+  sql-warehouse-id: ${DATABRICKS_SQL_WAREHOUSE_ID:7474658088046496}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
